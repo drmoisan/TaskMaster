@@ -199,6 +199,7 @@
          putting its types in scope; no source file declares extern alias SystemLinqAsyncEnumerable. -->
     <Reference Include="System.Linq.AsyncEnumerable, Version=11.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
       <HintPath>..\packages\System.Linq.AsyncEnumerable.11.0.1\lib\net462\System.Linq.AsyncEnumerable.dll</HintPath>
+      <Aliases>SystemLinqAsyncEnumerable</Aliases>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Linq.Expressions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
