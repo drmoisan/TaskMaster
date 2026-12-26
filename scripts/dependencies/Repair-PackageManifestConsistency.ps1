@@ -71,6 +71,7 @@ Import-Module (Join-Path $PSScriptRoot 'AnalyzerItemRepair.psm1')
 Import-Module (Join-Path $PSScriptRoot 'ProjectConsistency.psm1')
 Import-Module (Join-Path $PSScriptRoot 'ConsistencyVerifier.psm1')
 Import-Module (Join-Path $PSScriptRoot 'BindingRedirectSync.psm1')
+Import-Module (Join-Path $PSScriptRoot 'ProjectMetadataRestore.psm1')
 
 # Separators are built from their character codes rather than written as escaped literals: a
 # doubled backslash can be collapsed in transit and leave a pattern that matches nothing.
@@ -449,6 +450,10 @@ foreach ($manifest in @(Get-PackageManifestPath -Kind 'PackagesConfig' -Director
 $redirectSync = Invoke-SolutionBindingRedirectSync -DirectoryLister $lister -TextReader $reader `
     -TextWriter $writer -ProjectTextOverride $projectTextOverride -WhatIf:$WhatIfPreference
 foreach ($path in @($redirectSync.ChangedPath)) { $written.Add($path) }
+
+# Restores metadata a package update rewrites (AsyncEnumerable alias, user-profile PublishUrl).
+$metadataRestore = Invoke-SolutionProjectMetadataRestore -DirectoryLister $lister -TextReader $reader -TextWriter $writer -ProjectTextOverride $projectTextOverride -WhatIf:$WhatIfPreference
+foreach ($path in @($metadataRestore.ChangedPath)) { $written.Add($path) }
 
 # -WhatIf is passed explicitly: a preference variable set on this script does not reach a module's
 # own session state, so a normalisation called without it writes during a what-if run.
